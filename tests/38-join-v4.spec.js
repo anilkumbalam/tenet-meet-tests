@@ -41,7 +41,7 @@ test.describe.serial('38 - v4 join page', () => {
     const resp = await page.goto(`${B}/join/${m.roomUuid}`)
     expect(resp.headers()['x-meet-ui']).toBe('4')
     const scriptSrc = (resp.headers()['content-security-policy'] || '').split(';').map(s => s.trim()).find(s => s.startsWith('script-src')) || ''
-    expect(scriptSrc).toBe("script-src 'self'")
+    expect(scriptSrc).toBe("script-src 'self' 'wasm-unsafe-eval'")
     await expect(page.locator('#jv-sub')).not.toBeEmpty({ timeout: 10000 })
     await expect(page.locator('#wv-net')).toHaveClass(/great|good|slow/, { timeout: 15000 })
     await page.fill('#n', 'Guest Jv')

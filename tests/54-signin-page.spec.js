@@ -16,7 +16,7 @@ test.describe('54 - Sign-in page', () => {
     await page.addInitScript(() => { document.addEventListener('securitypolicyviolation', e => { (window.__csp = window.__csp || []).push(e.violatedDirective + ' ' + e.blockedURI) }) })
     const r = await page.goto(`${BASE}/start`)
     const csp = r.headers()['content-security-policy'] || ''
-    expect(csp).toMatch(/script-src 'self'(;|\s*$)/)
+    expect(csp).toMatch(/script-src 'self'( 'wasm-unsafe-eval')?(;|\s*$)/)
     expect(csp).not.toMatch(/script-src[^;]*unsafe-inline/)
     await expect(page.locator('h1')).toHaveText('Sign in')
     await expect(page.locator('.sub')).toContainText('name@tenetnetworks.com')

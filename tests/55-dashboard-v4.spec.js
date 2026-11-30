@@ -61,7 +61,7 @@ test.describe.serial('55 - Dashboard v4', () => {
     try {
       const r = await host.get('/dashboard?dash=4')
       expect(cspOf(r).length, 'one policy header').toBe(1)
-      expect(scriptSrc(cspOf(r)[0]), 'v4 dashboard: no inline scripts allowed').toBe("'self'")
+      expect(scriptSrc(cspOf(r)[0]), 'v4 dashboard: no inline scripts allowed').toBe("'self' 'wasm-unsafe-eval'")
     } finally { await host.dispose() }
     const { ctx, page } = await dash(browser, HOST)
     try {

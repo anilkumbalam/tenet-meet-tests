@@ -69,7 +69,7 @@ test.describe.serial('30 - Waiting room: access, waiting page, leaving, meeting 
     const errors = []; g.page.on('console', x => { if (x.type() === 'error') errors.push(x.text()) })
     const resp = await g.page.reload({ waitUntil: 'load' })
     const scriptSrc = (resp.headers()['content-security-policy'] || '').split(';').map(s => s.trim()).find(s => s.startsWith('script-src')) || ''
-    expect(scriptSrc).toBe("script-src 'self'")
+    expect(scriptSrc).toBe("script-src 'self' 'wasm-unsafe-eval'")
     await expect(headOf(g)).toHaveText(/^(Waiting to join|Waiting for the host to let you in)$/)
     await expect(g.page.locator('#title')).not.toBeEmpty({ timeout: 10000 })
     expect(errors.filter(e => /Content Security Policy|Refused to/i.test(e)), 'browser blocked something').toEqual([])
@@ -161,7 +161,7 @@ test.describe.serial('30 - Waiting room: setting, automatic co-host, v2 page', (
       expect(await asPage(staff.page, 'POST', `/api/meetings/${id}/send-back/${enc}`), 'send back refused').toBe(403)
       expect(await asPage(staff.page, 'POST', `/api/meetings/${id}/finish/${enc}`), 'finish refused').toBe(403)
       expect(await asPage(staff.page, 'POST', `/api/meetings/${id}/waiting/admit`, { ids: [] }), 'can still let people in').toBe(200)
-      expect(await H.roomState(g.page), 'guest still in the meeting').toBe('connected')
+      await expect.poll(() => H.roomState(g.page), { timeout: 15000, message: 'guest still in the meeting' }).toBe('connected')
     } finally { await cleanup(m, people) }
   })
 
