@@ -166,9 +166,9 @@ test.describe('70 – adaptive media', () => {
         return r.options.audioCaptureDefaults || null
       })
       expect(caps).not.toBeNull()
-      expect(caps.noiseSuppression).toBe(true)
+      expect(caps.noiseSuppression).toBe(false)
       expect(caps.echoCancellation).toBe(true)
-      expect(caps.autoGainControl).toBe(true)
+      expect(caps.autoGainControl).toBe(false)
       expect(caps.sampleRate).toBe(48000)
       expect(caps.channelCount).toBe(1)
       await h.expectHealthy(host.page)

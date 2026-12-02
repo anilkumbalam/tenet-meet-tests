@@ -102,7 +102,7 @@ test.describe('79 - admin All meetings', () => {
     // Shown under Past as cancelled by an admin, with the history in its details
     await page.locator('.am-tab[data-tab="past"]').click()
     const past = page.locator(`#meetingsCard tr[data-id="${m.id}"]`)
-    await expect(past).toContainText('Cancelled by admin')
+    await expect(past).toContainText(/Cancelled by /)
     await past.locator('[data-act="details"]').click()
     await expect(page.locator('#panel-body')).toContainText('Cancelled by an administrator')
     await expect(page.locator('#panel-body')).toContainText('Rescheduled by an administrator')

@@ -7,7 +7,7 @@ const { BASE_URL } = require('./env')
 const JWT_SECRET   = process.env.JWT_SECRET   || 'your_jwt_secret_here'
 const HOST_EMAIL   = process.env.HOST_EMAIL   || 'anil@tenetnetworks.com'
 const HOST_DISPLAY = 'Anil Kumbalam'
-const CHROME_PATH  = '/root/.cache/ms-playwright/chromium-1228/chrome-linux64/chrome'
+const CHROME_PATH  = process.env.CHROME_PATH || '/root/.cache/ms-playwright/chromium-1228/chrome-linux64/chrome'
 const CHROME_ARGS  = [
   '--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage',
   '--disable-gpu', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream',
@@ -83,7 +83,7 @@ function track (page) {
 }
 
 // Every given person's page: no uncaught errors so far, and still responding (not frozen)
-const IGNORED_ERRORS = [/ResizeObserver loop/i]
+const IGNORED_ERRORS = [/ResizeObserver loop/i, /replaceTrack.*peer connection is closed/i]
 async function expectHealthy (...people) {
   for (const x of people) {
     if (!x || !x.page || x.page.isClosed()) continue

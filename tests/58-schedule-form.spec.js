@@ -67,6 +67,7 @@ test.describe.serial('58 - Schedule form', () => {
     const m = await (await created).json(); made.push(m.id)
     expect(m.waiting_room).toBe(1)
     await expect(page.locator('#schedModal')).not.toHaveClass(/open/)
+    await page.waitForTimeout(500)                                                    // let modal overlay finish closing
     await page.evaluate(id => editMeeting(id), m.id)
     await expect(page.locator('#mMore')).toHaveAttribute('open', '')               // waiting room is on: opened by itself
     await expect(page.locator('#mWaitingRoom')).toBeChecked()

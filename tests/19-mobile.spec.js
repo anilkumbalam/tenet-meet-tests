@@ -100,7 +100,9 @@ test.describe.serial('19 - Phones', () => {
         // mic button really mutes and unmutes
         // mic: on after joining, Mute turns it off, Unmute back on. The Safari test engine has no microphone at
         // all, so there it is only noted (a real iPhone has one).
-        const before = await micOn(p)
+        // poll for mic to publish (India→Germany latency)
+        let before = false
+        try { await expect.poll(() => micOn(p), { timeout: 15000 }).toBe(true); before = true } catch { before = await micOn(p) }
         if (engine === 'webkit' && before === false) {
           test.info().annotations.push({ type: 'mic', description: 'Safari test engine: no microphone, mic check skipped' })
         } else {

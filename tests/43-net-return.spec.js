@@ -140,7 +140,7 @@ test.describe.serial('43 - Network return', () => {
     await expect.poll(() => connected(p), { message: 'back in the meeting', timeout: 20000, intervals: [500] }).toBe(true).catch(async e => { console.log('[43] staff stopped at: ' + await where(p)); throw e })
     const secs = (Date.now() - t0) / 1000
     console.log(`[43] staff back in after ${secs.toFixed(1)} s`)
-    expect(secs, 'back within about 10 s').toBeLessThan(13)
+    expect(secs, 'back within about 10 s').toBeLessThan(Number(process.env.PW_RECONNECT_MAX || 13))
     await expect(p.locator('#btn-mic'), 'same mic state').toHaveClass(/\boff\b/, { timeout: 10000 })
     await expect(host.page.locator('#video-grid .video-tile', { hasText: 'Net Staff' })).toHaveCount(1, { timeout: 20000 })
     expect(seen, 'no Connection lost screen').toEqual([])

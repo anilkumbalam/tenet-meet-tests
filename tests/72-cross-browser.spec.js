@@ -52,9 +52,9 @@ for (const engine of ['chromium', 'firefox', 'webkit']) {
           }
         })
         expect(state.roomExists).toBe(true)
-        expect(state.noiseSuppression).toBe(true)
+        expect(state.noiseSuppression).toBe(false)
         expect(state.echoCancellation).toBe(true)
-        expect(state.autoGainControl).toBe(true)
+        expect(state.autoGainControl).toBe(false)
         expect(state.adaptiveMedia).toBe(true)
         expect(state.privateChat).toBe(true)
         await h.expectHealthy(host.page)

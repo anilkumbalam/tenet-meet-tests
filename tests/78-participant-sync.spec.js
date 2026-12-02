@@ -29,7 +29,7 @@ const SEL = {
 // but every person must still have a tile on the page (shown or hidden).
 const SHOWS_ALL = { grid: true, speaker: false, strip: false }
 
-const SYNC_TIMEOUT = 20000
+const SYNC_TIMEOUT = Number(process.env.PW_SYNC_TIMEOUT || 20000)
 
 async function snapshot (page) {
   return page.evaluate(sel => {

@@ -14,7 +14,7 @@ const CHROME_ARGS = [
   '--use-fake-ui-for-media-stream',
   '--use-fake-device-for-media-stream',
 ]
-const CHROME_PATH = '/root/.cache/ms-playwright/chromium-1228/chrome-linux64/chrome'
+const CHROME_PATH = process.env.CHROME_PATH || '/root/.cache/ms-playwright/chromium-1228/chrome-linux64/chrome'
 
 function forgeMeetToken (email, displayName, isAdmin = false) {
   return jwt.sign({ email, displayName, isAdmin }, JWT_SECRET, { expiresIn: '2h' })
