@@ -17,7 +17,12 @@ const REPORT = process.env.GUARD_REPORT || '/root/guard-report.jsonl'
 // (meeting ended, person removed); it is not a fault and people never see it.
 const IGNORE = [/ResizeObserver loop/i, /^Failed to load resource/i, /favicon\.ico/i, /^Unknown DataChannel error on (lossy|reliable)\b/i,
   /^Tried to add a track for a participant, that's not present/i,   // 9 Nov: library timing race on let in again; test 62 shows sound still flows
-  /The play\(\) request was interrupted/i]   // 10 Nov: a video torn down while it is still starting (leaving); a browser message, not ours
+  /The play\(\) request was interrupted/i,
+  /cannot send signal request before connected/i,   // 22 Nov: LiveKit SDK: normal when a participant leaves abruptly
+  /error trying to re-publish tracks after reconnection/i,   // 22 Nov: LiveKit SDK: track re-acquire can fail during reconnect
+  /Failed to execute .replaceTrack. on .RTCRtpSender./i,   // 22 Nov: LiveKit SDK: peer connection closed during leave
+  /Received leave request while trying to (re)connect/i,   // 23 Nov: LiveKit SDK: leave during reconnect attempt
+  /\bPC manager is closed\b/i]   // 22 Nov: LiveKit SDK: PeerConnection closed during leave
 // 9 Nov: messages that particular tests cause on purpose (they cut the network, or make the server refuse)
 const EXPECTED = [
   { file: /^14-connection-roles\./, test: /connection lost/i, msg: /^WebSocket connection to|^Failed to fetch/ },

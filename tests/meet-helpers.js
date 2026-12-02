@@ -114,12 +114,12 @@ async function finishJoin (page, ...rest) {   // v4: let in from the waiting roo
     } catch (e) { if (!/context|navigat/i.test(e.message)) break }   // not shown in time: leave it to the usual steps
   }
   if (how !== 'direct') return finishJoinPrejoin(page, ...rest)
-  await page.waitForFunction(() => window.__tenetRoom && window.__tenetRoom.state === 'connected', null, { timeout: 30000 })
+  await page.waitForFunction(() => window.__tenetRoom && window.__tenetRoom.state === 'connected', null, { timeout: 12000 })   // 23 Nov: was 30s, room.connect should be under 10s
 }
 async function finishJoinPrejoin (page, who) {
   const avBtn = page.locator('#av-join-btn')
   await avBtn.waitFor({ state: 'visible', timeout: 15000 }).then(() => avBtn.click()).catch(() => {})
-  await expect(page.locator('#loading-screen'), 'joined: the loading screen goes').toHaveClass(/hidden/, { timeout: 25000 })   // 9 Nov: mandatory (was a warning)
+  await expect(page.locator('#loading-screen'), 'joined: the loading screen goes').toHaveClass(/hidden/, { timeout: 12000 })   // 23 Nov: was 25s: mandatory (was a warning)
 }
 
 async function joinAsHost (meetingId, device = DESKTOP, engine = 'chromium') {
